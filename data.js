@@ -4,6 +4,7 @@ const profile = {
   name: "Phan Minh Thắng",
   nameLines: ["Phan Minh", "Thắng"],
   brand: "thang.lab",
+  portrait: {src: "assets/phan-minh-thang.jpg", alt: "Chân dung Phan Minh Thắng"},
   role: "Engineering Portfolio",
   intro: "Mình học tại Đại học Cần Thơ. Đây là nơi mình ghi lại những lần làm mạch, viết code và gỡ lỗi trên phần cứng thực tế.",
   focus: ["Hệ thống nhúng", "Python", "Phân tích dữ liệu", "Vật lí"],
@@ -197,6 +198,7 @@ ollama run qwen3:8b</code></pre>
   }
 ];
 const ui = {
+  flightTitle:"Thắng Lab", flightSkip:"Bỏ qua",
   bioLine:"Điều khiển & Tự động hóa", location:"Cần Thơ, Việt Nam", modelName:"ESPRESSIF", modelChip:"ESP32", rev:"DEVKIT V1", noteCommand:"ollama run qwen3:4b", noteResponse:"Model ready.", credentials:"Chứng chỉ & thành tích", dateLabel:"Cập nhật", result:"bài viết",
   sensorReadings:["AGRI SENSOR","31.1°C","76.1%"], download:"Mã nguồn",
   title:"Phan Minh Thắng · Engineering Logbook", skip:"Đến logbook", nav:["Tổng quan","Logbook","Hồ sơ"],

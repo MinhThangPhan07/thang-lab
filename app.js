@@ -39,6 +39,12 @@ $("specialty").textContent = ui.bioLine;
 $("about").textContent = profile.about;
 $("focus").setAttribute("aria-label",ui.topics);
 profile.focus.forEach(tag => $("focus").append(element("span", "",tag)));
+if (profile.portrait?.src) {
+  const portrait = $("portrait");
+  portrait.alt = profile.portrait.alt || profile.name;
+  portrait.src = profile.portrait.src;
+  portrait.hidden = false;
+}
 const nameParts = profile.nameLines || [profile.name];
 nameParts.forEach((part,i) => {
   if (i) $("name").append(" ",document.createElement("br"));
@@ -344,3 +350,82 @@ namedButton($("close"),ui.close,"xmark");
 $("close").onclick=()=>$("reader").close();
 $("reader").onclick=e=>{if(e.target!==$("reader"))return;const r=$("reader").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("reader").close();};
 renderItems();
+
+function showFlightIntro() {
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (reduceMotion.matches || location.hash || navigation?.type === "back_forward") return;
+
+  const intro = $("flight-intro");
+  if (typeof intro.showModal !== "function") return;
+  $("flight-owner").textContent = profile.name;
+  intro.showModal();
+  const started = performance.now();
+  let frame;
+  const fade = setTimeout(() => intro.classList.add("is-leaving"), 2650);
+  const exit = setTimeout(closeIntro, 3100);
+
+  function closeIntro() {
+    if (intro.open) intro.close();
+  }
+  function motionChanged(event) {
+    if (event.matches) closeIntro();
+  }
+  function cleanup() {
+    clearTimeout(fade);
+    clearTimeout(exit);
+    cancelAnimationFrame(frame);
+    reduceMotion.removeEventListener("change", motionChanged);
+    window.removeEventListener("pagehide", closeIntro);
+    $("flight-skip").removeEventListener("click", closeIntro);
+  }
+  intro.addEventListener("close", cleanup, {once:true});
+  $("flight-skip").addEventListener("click", closeIntro);
+  reduceMotion.addEventListener("change", motionChanged);
+  window.addEventListener("pagehide", closeIntro);
+
+  const canvas = $("flight-stars");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const colors = ["#c5dfff", "#f7e7d8", "#ffa88b", "#a9c5ee"];
+  const stars = Array.from({length:innerWidth < 700 ? 160 : 340}, (_, i) => ({
+    angle: Math.random() * Math.PI * 2,
+    depth: Math.random(),
+    spread: .07 + Math.random() * .8,
+    color: colors[i % colors.length]
+  }));
+  function draw(now) {
+    if (!intro.open) return;
+    const seconds = (now - started) / 1000;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const width = Math.round(w * dpr), height = Math.round(h * dpr);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const scale = Math.max(w, h) * .48;
+    const travel = seconds * .16 + seconds * seconds * .075;
+    const cx = w * (.48 + Math.sin(seconds * .6) * .025);
+    const cy = h * (.53 - Math.sin(seconds * .5) * .018);
+    for (const star of stars) {
+      const depth = 1.08 - (star.depth + travel) % 1;
+      const distance = scale * star.spread;
+      const radius = distance / depth;
+      const tail = distance / (depth + .009 + .018 * seconds);
+      const angle = star.angle + seconds * .018;
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * tail, cy + dy * tail);
+      ctx.lineTo(cx + dx * radius, cy + dy * radius);
+      ctx.lineWidth = .5 + .48 / depth;
+      ctx.strokeStyle = star.color;
+      ctx.globalAlpha = Math.min(.9, .15 + .22 / depth);
+      ctx.stroke();
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  frame = requestAnimationFrame(draw);
+}
+showFlightIntro();

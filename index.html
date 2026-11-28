@@ -12,10 +12,21 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><link rel="stylesheet" href="./style.css"><script defer src="./data.js"></script><script defer src="./app.js"></script>
 </head>
 <body>
+<dialog id="flight-intro" aria-labelledby="flight-title">
+  <div class="flight-light" aria-hidden="true"></div>
+  <canvas id="flight-stars" aria-hidden="true"></canvas>
+  <div class="flight-orbit" aria-hidden="true"></div>
+  <div class="flight-wordmark">
+    <span class="flight-owner" id="flight-owner"></span>
+    <strong id="flight-title" data-text="flightTitle"></strong>
+    <span class="flight-track" aria-hidden="true"></span>
+  </div>
+  <button type="button" class="flight-skip" id="flight-skip" data-text="flightSkip" autofocus></button>
+</dialog>
 <a class="skip" href="#logbook" data-text="skip"></a>
 <header><div class="shell navwrap"><a class="brand" href="#tong-quan" id="brand"></a><nav id="nav"></nav><div class="head-actions"><button id="theme" class="square" type="button"></button><span class="divider"></span><a class="contact" id="contact"></a></div></div></header>
 <main>
-<section id="tong-quan" class="hero"><div class="shell hero-grid"><div class="intro"><div class="kicker"><i></i><span id="role"></span></div><h1 id="name"></h1><div id="specialty"></div><p id="intro"></p><div class="ctas"><a href="#logbook" class="button primary" id="browse"></a><a href="#ho-so" class="button secondary" id="bio"></a></div></div>
+<section id="tong-quan" class="hero"><div class="shell hero-grid"><div class="intro"><div class="kicker"><i></i><span id="role"></span></div><div class="hero-identity"><img id="portrait" class="portrait" width="144" height="160" fetchpriority="high" hidden><h1 id="name"></h1></div><div id="specialty"></div><p id="intro"></p><div class="ctas"><a href="#logbook" class="button primary" id="browse"></a><a href="#ho-so" class="button secondary" id="bio"></a></div></div>
 <figure class="model"><div class="model-head"><span><b></b><span data-text="model"></span></span><span class="model-status"><i></i><span id="live"></span></span></div><canvas id="assembly" tabindex="0"></canvas><figcaption><span class="drag-hint" id="hint"></span><button class="square mini" id="motion" type="button"></button></figcaption></figure></div></section>
 <section class="shell log-section" id="logbook"><div class="section-head"><div><div class="kicker"><i></i><span data-text="section"></span></div><h2 data-text="archive"></h2></div><div class="searchbox"><span id="search-icon"></span><input type="search" id="search" autocomplete="off"><kbd>/</kbd></div></div>
 <div class="filters"><div class="tabs" id="categories"></div><div class="tagfield"><span id="tagicon"></span><select id="tags"></select><span class="chevron">⌄</span></div></div>
