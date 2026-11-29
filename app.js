@@ -20,7 +20,7 @@ function safeLink(url) {
   if (!url) return null;
   try {
     const value = new URL(url, document.baseURI);
-    return ["http:", "https:", "mailto:"].includes(value.protocol) ? value.href : null;
+    return ["http:", "https:", "mailto:", "tel:"].includes(value.protocol) ? value.href : null;
   } catch { return null; }
 }
 function link(target, label, url) {
@@ -30,6 +30,7 @@ function link(target, label, url) {
   a.href = href;
   if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
   target.append(a);
+  return a;
 }
 document.querySelectorAll("[data-text]").forEach(node => node.textContent = ui[node.dataset.text]);
 document.title = ui.title;
@@ -61,7 +62,17 @@ $("contact").prepend(element("i","fa-brands fa-linkedin"));
 $("contact").href = contact.url;
 $("contact").target = "_blank";
 $("contact").rel = "noopener noreferrer";
-profile.contacts.forEach(c => link($("links"),c.label,c.url));
+profile.contacts.forEach(channel => {
+  const target = channel.secondary ? $("social-links") : $("links");
+  const anchor = link(target, channel.label, channel.url);
+  if (!anchor) return;
+  if (channel === contact) anchor.classList.add("primary-contact");
+  if (channel.icon) {
+    const symbol = element("i", channel.icon);
+    symbol.setAttribute("aria-hidden", "true");
+    anchor.prepend(symbol);
+  }
+});
 $("browse").append(icon("layer-group"),ui.browse);
 $("bio").append(icon("user"),ui.bio);
 $("signature").textContent = profile.brand + " · " + profile.name;

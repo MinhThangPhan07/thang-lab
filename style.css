@@ -671,7 +671,7 @@ kbd {
   margin:20px 0;
 }
 
-#links a,#article-links a,.prose a {
+#article-links a,.prose a {
   color:var(--accent);
   text-decoration:underline;
   text-underline-offset:3px;
@@ -1086,3 +1086,27 @@ dialog h2 {
 .activity-list { border-top: 1px solid var(--line); }
 .activity-list > summary { color: var(--muted); }
 .activity-list[open] > summary { color: var(--ink); }
+
+#links { align-items: center; gap: 1rem; }
+#links a, .social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.25rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+#links .primary-contact {
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  padding: .2rem .75rem;
+  font-weight: 600;
+}
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.15rem;
+  margin-top: .35rem;
+}
+.social-links a { color: var(--muted); font-size: .875rem; }
+#links a:hover, .social-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }

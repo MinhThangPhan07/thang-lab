@@ -10,8 +10,11 @@ const profile = {
   focus: ["Hệ thống nhúng", "Python", "Phân tích dữ liệu", "Vật lí"],
   about: "Mình học tự động hóa tại Cần Thơ và trợ giảng Vật lí THPT trực tuyến. Mình thích giải thích một ý tưởng bằng hình vẽ, rồi thử nó trên phần cứng. Đây là nơi mình lưu những lần thử, những lỗi đã gặp và cách mình gỡ từng lỗi.",
   contacts: [
-    {label:"LinkedIn", url:"https://www.linkedin.com/in/th%E1%BA%AFng-phan-b96840348/en/"},
-    {label:"Email", url:"mailto:phanminhthang30072007@gmail.com"}
+    {label:"LinkedIn", icon:"fa-brands fa-linkedin", url:"https://www.linkedin.com/in/th%E1%BA%AFng-phan-b96840348/en/"},
+    {label:"Email", icon:"fa-regular fa-envelope", url:"mailto:phanminhthang30072007@gmail.com"},
+    {label:"Facebook", secondary:true, icon:"fa-brands fa-facebook", url:"https://www.facebook.com/minh.thang.63804/"},
+    {label:"Instagram", secondary:true, icon:"fa-brands fa-instagram", url:"https://www.instagram.com/hn.mi_tag/"},
+    {label:"0763 714 207", secondary:true, icon:"fa-solid fa-phone", url:"tel:+84763714207"}
   ]
 };
 const experiences = [
