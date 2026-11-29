@@ -1077,3 +1077,12 @@ dialog h2 {
 @media (prefers-reduced-motion: reduce) {
   #flight-intro[open] { display: none; }
 }
+
+.profile-highlights { margin-top: 2.25rem; }
+.profile-highlights .exp { padding-block: 1rem; }
+.profile-highlights .exp small { color: var(--accent); }
+.proof-link { display: inline-block; margin-top: .35rem; font-size: .875rem; color: var(--muted); text-decoration: underline; text-underline-offset: .2em; }
+.proof-link:hover { color: var(--accent); }
+.activity-list { border-top: 1px solid var(--line); }
+.activity-list > summary { color: var(--muted); }
+.activity-list[open] > summary { color: var(--ink); }

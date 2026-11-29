@@ -91,7 +91,16 @@ updateNav();
 experiences.forEach(e => {
   const row = element("div","exp");
   row.append(element("small","",e.type + " / " + e.code),element("strong","",e.title),element("p","",e.detail));
-  (["Chứng chỉ","Thành tích"].includes(e.type) ? $("awards") : $("experience")).append(row);
+  if (e.proof) {
+    const proof = element("a", "proof-link", ui.proof);
+    proof.href = e.proof;
+    proof.target = "_blank";
+    proof.rel = "noopener noreferrer";
+    proof.setAttribute("aria-label", ui.proof + " · " + e.title);
+    row.append(proof);
+  }
+  const group = e.group || (["Chứng chỉ","Thành tích"].includes(e.type) ? "awards" : "experience");
+  $(group).append(row);
 });
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -308,10 +317,16 @@ function cardFor(item){
   button.append(art,body);button.onclick=()=>openArticle(item);card.append(button);coverObserver.observe(canvas);
   return card;
 }
+const categoryOrder = {project: 0, coursework: 1, note: 2};
+function logbookOrder(a, b) {
+  return categoryOrder[a.category] - categoryOrder[b.category]
+    || (a.priority ?? Infinity) - (b.priority ?? Infinity)
+    || b.date.localeCompare(a.date);
+}
 function renderItems(){
   const query=normalize($("search").value),tag=$("tags").value;
   const result=items.filter(item=>(category==="all" || category===item.category) && (!tag || item.tags.includes(tag))
-    && normalize([item.title,item.summary,...item.tags,ui.categories[item.category]].join(" ")).includes(query)).sort((a,b)=>b.date.localeCompare(a.date));
+    && normalize([item.title,item.summary,...item.tags,ui.categories[item.category]].join(" ")).includes(query)).sort(logbookOrder);
   coverObserver.disconnect();
   $("cards").replaceChildren(...result.map(cardFor));$("empty").hidden=result.length>0;
   $("count").textContent=result.length+" "+ui.result;

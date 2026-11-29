@@ -15,6 +15,48 @@ const profile = {
   ]
 };
 const experiences = [
+  {
+    type: "Giấy khen", group: "highlights", code: "15.09.2026",
+    title: "Thành tích Xuất sắc năm học 2025–2026",
+    detail: "Kết thúc năm nhất, mình đạt điểm cao nhất lớp ngành Kỹ thuật Điều khiển và Tự động hóa khóa 51 và nhận giấy khen của Giám đốc Đại học Cần Thơ.",
+    proof: "assets/chung-nhan/giay-khen-xuat-sac.jpg"
+  },
+  {
+    type: "Học bổng doanh nghiệp", group: "highlights", code: "25.10.2026",
+    title: "Học bổng Phân bón Cà Mau – Hạt Ngọc Mùa Vàng",
+    detail: "PVCFC trao học bổng trị giá 7.000.000 đồng trong chương trình năm 2026.",
+    proof: "assets/chung-nhan/hat-ngoc-mua-vang.jpg"
+  },
+  {
+    type: "Tuyên dương", group: "extracurricular", code: "2025–2026",
+    title: "Sinh viên 5 tốt cấp Trường Bách khoa",
+    detail: "Đoàn Trường Bách khoa tuyên dương trong năm học 2025–2026.",
+    proof: "assets/chung-nhan/sinh-vien-5-tot.jpg"
+  },
+  {
+    type: "Tình nguyện", group: "extracurricular", code: "26.03.2026",
+    title: "Ngày Chủ nhật xanh",
+    detail: "Đoàn Trường Bách khoa ghi nhận thành tích trong hoạt động Ngày Chủ nhật xanh năm 2026.",
+    proof: "assets/chung-nhan/chu-nhat-xanh.png"
+  },
+  {
+    type: "Cuộc thi", group: "extracurricular", code: "26.03.2026",
+    title: "Rung chuông vàng",
+    detail: "Đạt thành tích cao trong cuộc thi năm học 2025–2026 do Đoàn Trường Bách khoa chứng nhận.",
+    proof: "assets/chung-nhan/rung-chuong-vang.png"
+  },
+  {
+    type: "Tập huấn", group: "extracurricular", code: "23.01.2026",
+    title: "Tập huấn cán bộ Đoàn",
+    detail: "Hoàn thành lớp tập huấn cán bộ Đoàn Trường Bách khoa năm học 2025–2026.",
+    proof: "assets/chung-nhan/tap-huan-can-bo-doan.pdf"
+  },
+  {
+    type: "Thể thao", group: "extracurricular", code: "21.09.2025",
+    title: "Sinh viên khỏe",
+    detail: "Hội Sinh viên Trường Đại học Cần Thơ chứng nhận danh hiệu Sinh viên khỏe năm học 2025–2026.",
+    proof: "assets/chung-nhan/sinh-vien-khoe.pdf"
+  },
   {type:"Học vấn", title:"Kỹ thuật Điều khiển & Tự động hóa", detail:"Đại học Cần Thơ · Chương trình đại học", code:"09.2025 – nay"},
   {type:"Kinh nghiệm", title:"Trợ giảng Vật lí THPT trực tuyến", detail:"Lớp Vật lí Thầy Khôi · Hướng dẫn giải bài, theo dõi tiến độ học viên và hỗ trợ vận hành lớp học trên ClassIn.", code:"11.2024 – nay"},
   {type:"Chứng chỉ", title:"GCI World April 2026", detail:"Hoàn thành khóa khoa học dữ liệu và vượt qua đánh giá cuối khóa của Matsuo-Iwasawa Laboratory, Đại học Tokyo.", code:"2026"},
@@ -22,9 +64,10 @@ const experiences = [
   {type:"Chứng chỉ", title:"Tiếng Anh B1 VSTEP", detail:"Đại học Cần Thơ · Bậc 3 theo Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam.", code:"2022"},
   {type:"Thành tích", title:"Hai giải Khuyến khích Học sinh giỏi Vật lí", detail:"Kỳ thi cấp thành phố Cần Thơ, hai năm học 2023–2024 và 2024–2025.", code:"2024 · 2025"}
 ];
+// Trong mỗi nhóm, priority nhỏ được xếp trước. Bài chưa đặt priority được xếp theo ngày.
 const items = [
   {
-    id: "edulocker",
+    id: "edulocker", priority: 1,
     category: "project",
     title: "EduLocker · Tủ đồ thông minh kết nối đám mây",
     date: "2026-11-28",
@@ -66,7 +109,7 @@ const items = [
     `
   },
   {
-    id: "smart-weather-station",
+    id: "smart-weather-station", priority: 2,
     category: "project",
     title: "Smart Weather Station · Trạm cảnh báo nông nghiệp",
     date: "2026-11-28",
@@ -131,7 +174,7 @@ const items = [
     `
   },
   {
-    id:"esp32-monitor", category:"project", title:"Trạm giám sát đa nhiệm ESP32", date:"2026-11-28",
+    id:"esp32-monitor", priority: 3, category:"project", title:"Trạm giám sát đa nhiệm ESP32", date:"2026-11-28",
     summary:"Một bộ phần cứng, ba giao diện giám sát với ESP32, màn hình TFT và LVGL.",
     tags:["ESP32","LVGL","IoT"], githubUrl:"", demoUrl:"",
     art:"monitor",
@@ -198,6 +241,7 @@ ollama run qwen3:8b</code></pre>
   }
 ];
 const ui = {
+  highlights: "Thành tích & học bổng", extracurricular: "Hoạt động Đoàn & ngoại khóa", proof: "Xem minh chứng",
   flightTitle:"Thắng Lab", flightSkip:"Bỏ qua",
   bioLine:"Điều khiển & Tự động hóa", location:"Cần Thơ, Việt Nam", modelName:"ESPRESSIF", modelChip:"ESP32", rev:"DEVKIT V1", noteCommand:"ollama run qwen3:4b", noteResponse:"Model ready.", credentials:"Chứng chỉ & thành tích", dateLabel:"Cập nhật", result:"bài viết",
   sensorReadings:["AGRI SENSOR","31.1°C","76.1%"], download:"Mã nguồn",
